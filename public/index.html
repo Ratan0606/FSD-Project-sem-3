@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ShareKind - Community Sharing</title>
+  <meta name="description" content="Share food and useful items with people nearby.">
+  <link rel="stylesheet" href="css/styles.css?v=sharekind-4">
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <a class="brand" href="#" aria-label="ShareKind home">
+        <span class="brand-mark">S</span>
+        <span>ShareKind</span>
+      </a>
+      <div class="nav-actions">
+        <button class="nav-link" id="home-link" type="button">Browse</button>
+        <button class="nav-link" id="dashboard-link" type="button">Dashboard</button>
+        <button class="nav-link" id="profile-link" type="button">Profile</button>
+        <button class="nav-add" id="open-add" type="button">+ Add an item</button>
+        <button class="avatar-button" id="auth-button" type="button">Sign in</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="view active" id="browse-view">
+      <div class="hero">
+      <div>
+        <p class="eyebrow">SHARE WITH YOUR COMMUNITY</p>
+        <h1>Have extra? <span>Share it.</span></h1>
+        <p class="intro">List food or useful items for people nearby. It takes less than a minute.</p>
+        <button class="primary hero-button" id="hero-add" type="button">Share something</button>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="food-bag">🥦</div>
+        <div class="person">👋</div>
+        <div class="heart">♥</div>
+      </div>
+      </div>
+
+      <section class="content">
+      <div class="toolbar">
+        <div>
+          <p class="eyebrow">AVAILABLE NOW</p>
+          <h2>Items near you</h2>
+        </div>
+        <div class="filters">
+          <label class="search">
+            <span aria-hidden="true">⌕</span>
+            <input id="search" type="search" placeholder="Search items" aria-label="Search items">
+          </label>
+          <select id="category-filter" aria-label="Filter by category">
+            <option value="all">All categories</option>
+            <option value="Food">Food</option>
+            <option value="Clothes">Clothes</option>
+            <option value="Household">Household</option>
+            <option value="Books">Books</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="item-grid" id="item-grid"></div>
+      <div class="empty-state" id="empty-state" hidden>
+        <div>📦</div>
+        <h3>No items found</h3>
+        <p>Try another search or share the first item.</p>
+      </div>
+      </section>
+    </section>
+
+    <section class="view" id="dashboard-view" hidden>
+      <div class="dashboard-shell">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">YOUR LISTINGS</p>
+            <h1>Sharing dashboard</h1>
+          </div>
+          <button class="primary" id="dashboard-add" type="button">+ Add an item</button>
+        </div>
+        <div class="stats-grid">
+          <article><span>Listings</span><strong id="stat-listings">0</strong></article>
+          <article><span>Available</span><strong id="stat-active">0</strong></article>
+          <article><span>Collected</span><strong id="stat-collected">0</strong></article>
+        </div>
+        <div class="dashboard-list" id="dashboard-list"></div>
+      </div>
+    </section>
+
+    <section class="view" id="profile-view" hidden>
+      <div class="profile-shell">
+        <div class="profile-card">
+          <div class="profile-avatar" id="profile-avatar">U</div>
+          <p class="eyebrow">COMMUNITY MEMBER</p>
+          <h1>Your profile</h1>
+          <form id="profile-form">
+            <label>Full name
+              <input name="name" required maxlength="50">
+            </label>
+            <label>Email
+              <input name="email" type="email" required>
+            </label>
+            <label>Phone
+              <input name="phone" maxlength="20">
+            </label>
+            <label>Area or neighbourhood
+              <input name="area" maxlength="100">
+            </label>
+            <button class="primary" type="submit">Save profile</button>
+            <button class="secondary" id="signout-button" type="button">Sign out</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="auth-dialog">
+    <form id="auth-form">
+      <div class="dialog-head">
+        <div>
+          <p class="eyebrow" id="auth-eyebrow">WELCOME BACK</p>
+          <h2 id="auth-title">Sign in</h2>
+        </div>
+        <button class="icon-button" id="close-auth" type="button" aria-label="Close">×</button>
+      </div>
+      <div class="auth-fields">
+        <label class="signup-only" hidden>Full name
+          <input name="name" maxlength="50" autocomplete="name">
+        </label>
+        <label>Email
+          <input name="email" type="email" required autocomplete="email">
+        </label>
+        <label>Password
+          <input name="password" type="password" minlength="6" required autocomplete="current-password">
+        </label>
+      </div>
+      <button class="primary auth-submit" type="submit" id="auth-submit">Sign in</button>
+      <button class="auth-toggle" id="auth-toggle" type="button">New here? Create an account</button>
+    </form>
+  </dialog>
+
+  <dialog id="add-dialog">
+    <form id="add-form">
+      <div class="dialog-head">
+        <div>
+          <p class="eyebrow">ADD A LISTING</p>
+          <h2>What are you sharing?</h2>
+        </div>
+        <button class="icon-button" id="close-add" type="button" aria-label="Close">×</button>
+      </div>
+
+      <div class="form-grid">
+        <label>Item name *
+          <input name="title" required maxlength="60" placeholder="Example: Fresh vegetable curry">
+        </label>
+        <label>Category *
+          <select name="category" required>
+            <option value="Food">Food</option>
+            <option value="Clothes">Clothes</option>
+            <option value="Household">Household</option>
+            <option value="Books">Books</option>
+            <option value="Other">Other</option>
+          </select>
+        </label>
+        <label>Quantity *
+          <input name="quantity" required maxlength="40" placeholder="Example: 4 plates or 2 bags">
+        </label>
+        <label>Pickup location *
+          <input name="location" required maxlength="100" placeholder="Area, landmark or address">
+        </label>
+        <label>Available until *
+          <input name="expires" type="datetime-local" required>
+        </label>
+        <label id="food-expiry-field" hidden>Food expiry date and time *
+          <input name="foodExpiresAt" type="datetime-local">
+        </label>
+        <label>Contact number *
+          <input name="contact" required maxlength="20" placeholder="Phone or WhatsApp number">
+        </label>
+        <label class="full">Description
+          <textarea name="description" maxlength="240" rows="3" placeholder="Mention allergy information, condition or pickup instructions"></textarea>
+        </label>
+      </div>
+      <div class="dialog-actions">
+        <button class="secondary" id="cancel-add" type="button">Cancel</button>
+        <button class="primary" type="submit">Add listing</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="details-dialog">
+    <div id="details-content"></div>
+  </dialog>
+
+  <div class="backend-status checking" id="backend-status" role="status" aria-live="polite">
+    <span class="backend-status-dot" aria-hidden="true"></span>
+    <span id="backend-status-text">Checking backend storage...</span>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/app.js?v=sharekind-4"></script>
+</body>
+</html>
